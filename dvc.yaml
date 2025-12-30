@@ -1,0 +1,14 @@
+stages:
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - data/wine_sample.csv
+    params:
+      - n_estimators
+      - max_depth
+    outs:
+      - models/
+    metrics:
+      - metrics.json:
+          cache: false
